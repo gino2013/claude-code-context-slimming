@@ -100,6 +100,26 @@ alias clw='command claude'                            # 要做 artifacts 時用
 
 圖片和影片由 [`assets/make.py`](assets/make.py) 產生。
 
+## 追蹤有沒有燒得比較慢
+
+[`tokens.py`](tokens.py) 讀 Claude Code 存在本機的對話檔（`~/.claude*/projects/`），列出每天用量。不呼叫模型，自己在終端機跑不花 token。
+
+```sh
+python3 tokens.py      # 最近 14 天
+python3 tokens.py 30
+```
+
+| 欄位 | 意思 |
+|---|---|
+| `calls` | 模型呼叫次數 |
+| `start` | 新對話第一次呼叫的上下文（中位數），看瘦身效果 |
+| `avg/call` | 每次呼叫平均上下文，看對話拖多長 |
+| `new M` | 非快取讀取的輸入（百萬） |
+| `out M` | 輸出（百萬） |
+| `in M` | 總輸入（百萬），也跟當天做多少事有關 |
+
+這是 token 數，不是額度百分比。對話檔格式沒有公開保證，Claude Code 改版後可能要調整。
+
 ## 省最多的其實是這個
 
 每次呼叫模型都會重讀整段對話。做完一件事就 `/clear`，通常比以上全部都有用。
